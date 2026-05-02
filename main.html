@@ -5,7 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EASYCHAT - Private Rooms</title>
+    <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="main.css">
+    <script src="https://kit.fontawesome.com/64d58efce2.js" crossorigin="anonymous"></script>
     <style>
         .my-room-btn {
             background: rgba(255, 255, 255, 0.1);
@@ -26,6 +28,23 @@
     </style>
 </head>
 <body>
+    <!-- Navigation -->
+    <header class="navbar">
+      <div class="logo-container">
+        <a href="index.html">
+          <img src="Image/img1.png" alt="EasyChat Logo" class="logo-img">
+        </a>
+        <span class="logo-text">EASYCHAT</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="login.html" class="nav-btn">Let's Chat</a></li>
+        </ul>
+      </nav>
+    </header>
+
     <div class="main-wrapper">
         <div id="loading" style="text-align: center; color: white; margin-top: 50px;">
             Authenticating...
@@ -86,6 +105,35 @@
             </div>
         </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>EASYCHAT</h3>
+          <p>Secure, real-time messaging for everyone.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 EasyChat. All rights reserved.</p>
+      </div>
+    </footer>
     
     <script src="/socket.io/socket.io.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
