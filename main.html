@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASYCHAT - Private Rooms</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        .my-room-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--taupe);
+            color: var(--beige);
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+        .my-room-btn:hover {
+            background: var(--taupe);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="loading" style="text-align: center; color: white; margin-top: 50px;">
+            Authenticating...
+        </div>
+
+        <!-- Lobby Container -->
+        <div class="setuser" id="lobby-container" style="display: none;">
+            <h2>Welcome, <span id="lobby-user"></span>!</h2>
+            <p style="margin-bottom: 20px;">To start chatting, you can either create a new secure room or join an existing one using an invite code.</p>
+            
+            <div style="margin-top: 20px;">
+                <button id="create-room-btn" class="btn" style="padding: 12px 25px; background: #CAAA98; color: #202940; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.3s;">Create a New Room</button>
+                <div id="created-code-container" style="display: none; margin-top: 15px;">
+                    <p>Your Invite Code: <strong id="generated-code" style="font-size: 24px; letter-spacing: 3px; color: #CAAA98;"></strong></p>
+                    <button id="enter-created-room-btn" style="padding: 8px 20px; margin-top: 10px; cursor: pointer; background: #9A8678; color: white; border: none; border-radius: 5px; font-weight: 600;">Enter Chat</button>
+                </div>
+            </div>
+
+            <hr style="border: 1px solid rgba(255,255,255,0.05); margin: 30px 0;">
+
+            <div>
+                <h3>Join an Existing Room</h3>
+                <div style="width: 100%; display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+                    <input id="join-code-input" class="username" type="text" maxlength="6" placeholder="Enter 6-digit code" style="text-transform: uppercase;" />
+                    <button id="join-room-btn">Join</button>
+                </div>
+                <p id="join-error" style="color: #ff6b6b; display: none; margin-top: 10px;">Please enter a valid code.</p>
+            </div>
+
+            <hr style="border: 1px solid rgba(255,255,255,0.05); margin: 30px 0;">
+
+            <!-- My Rooms Section -->
+            <div id="my-rooms-section">
+                <h3>My Created Rooms</h3>
+                <div id="my-rooms-list" style="margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center;">
+                    <p style="font-size: 0.8rem; color: #aaa;">Loading your rooms...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat" style="display: none;" id="chat-container">
+            <div class="reminder">
+                <button id="leave-room-btn" style="padding: 5px 10px; background: #9A8678; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px;">&larr; Leave</button>
+                <div>Room: <strong id="room-code-display" style="color: #CAAA98;"></strong> | User: <span id="current-user"></span></div>
+            </div>
+            <div class="chatbox">
+                <div class="messages-wrapper" id="messages-container">
+                    <!-- Messages will appear here -->
+                </div>
+            </div>
+            <div class="reply">
+                <div class="typing" id="typing-indicator"></div>
+                <div class="wrapper-input">
+                    <input class="usermsg" id="msg-input" type="text" placeholder="Type a message..." />
+                    <button class="send" id="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

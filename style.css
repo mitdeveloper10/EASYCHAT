@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "latoReg";
+  src: url("./assets/fonts/lato-regular.woff2") format("woff2"),
+    url("./assets/fonts/lato-regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "latoBold";
+  src: url("./assets/fonts/lato-bold.woff2") format("woff2"),
+    url("./assets/fonts/lato-bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "latoLight";
+  src: url("./assets/fonts/lato-light.woff2") format("woff2"),
+    url("./assets/fonts/lato-light.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+}
+
+:root {
+  --primary-color: #661fff;
+  --primary-text: #fff;
+}
+
+
+h1 ~ h2 {
+  color: pink;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+ 
+  align-content: flex-start;
+  background-color: yellow;
+  height: 100vh;
+}
+
+.box {
+  height: 100px;
+       color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  flex-shrink: 0;
+  flex-basis: 320px;
+  flex-grow: 1;
+ 
+}
+
+.box:nth-child(1) {
+  background-color: blue;
+ 
+  order: 3;
+}
+.box:nth-child(2) {
+  background-color: red;
+ 
+  order: 2;
+}
+.box:nth-child(3) {
+  background-color: green;
+
+  order: 1;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 2rem;
+}
+
+nav > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+
+
+header a {
+  text-decoration: none;
+  color: rgb(255, 253, 253);
+  
+}
+
+header nav ul li {
+  
+  
+    text-shadow:  0 0 5px rgb(255, 0, 0),
+    0 0 25px rgb(255, 0, 0), 0 0 50px rgb(255, 0, 0);
+  
+}

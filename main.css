@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --navy: #202940;
+  --dark-brown: #4B4038;
+  --taupe: #9A8678;
+  --beige: #CAAA98;
+  --text-light: #f4f4f9;
+}
+
+html, body {
+  position: relative;
+  height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at top left, var(--navy), #111520);
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-light);
+  overflow: hidden;
+}
+
+/* Common Styles */
+.main-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Lobby Styles */
+#lobby-container {
+  background: var(--dark-brown);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  border: 1px solid var(--taupe);
+  height: auto; /* ensures it doesn't stretch */
+}
+
+#lobby-container h2 {
+  color: var(--beige);
+  margin-bottom: 10px;
+}
+
+#lobby-container h3 {
+  color: var(--text-light);
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+
+#lobby-container p {
+  color: #ddd;
+  font-size: 0.9rem;
+}
+
+.username {
+  padding: 10px 15px;
+  border: 1px solid var(--taupe);
+  border-radius: 5px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  width: 70%;
+  font-family: 'Poppins', sans-serif;
+}
+
+#join-room-btn {
+  padding: 10px 20px;
+  background: var(--taupe);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+#join-room-btn:hover {
+  background: var(--beige);
+  color: var(--navy);
+}
+
+/* Chat Styles */
+.chat {
+  padding: 20px;
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  height: 85vh;
+  background: var(--dark-brown);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--taupe);
+}
+
+.chat .reminder {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 30px;
+  color: var(--beige);
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.chat .chatbox {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  overflow-y: auto;
+  height: calc(100% - 100px);
+  padding: 10px;
+}
+
+.chat .message {
+  display: flex;
+  margin-bottom: 15px;
+  align-items: flex-start;
+}
+
+.chat .message .avatar {
+  background: var(--taupe);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  margin-right: 10px;
+  flex-shrink: 0;
+  border: 2px solid var(--beige);
+}
+
+.chat .message .message-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+
+.chat .message .name {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--beige);
+  margin-bottom: 2px;
+}
+
+.chat .message .text {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 15px;
+  border-radius: 15px;
+  font-size: 14px;
+  word-wrap: break-word;
+}
+
+/* You */
+.chat .message.you {
+  flex-direction: row-reverse;
+}
+.chat .message.you .avatar {
+  margin-right: 0;
+  margin-left: 10px;
+  background: var(--beige);
+  border-color: var(--taupe);
+}
+.chat .message.you .message-content {
+  align-items: flex-end;
+}
+.chat .message.you .name {
+  color: var(--taupe);
+}
+.chat .message.you .text {
+  background: var(--taupe);
+  color: white;
+  border-top-right-radius: 0;
+}
+
+/* Them */
+.chat .message.them .text {
+  background: var(--navy);
+  border-top-left-radius: 0;
+}
+
+.chat .reply {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: calc(100% - 40px);
+}
+
+.chat .reply .wrapper-input {
+  display: flex;
+  gap: 10px;
+  height: auto;
+}
+
+.chat .reply input[type=text] {
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+}
+
+.chat .reply input[type=text]::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.chat .reply button.send {
+  padding: 10px 25px;
+  background: var(--beige);
+  color: var(--navy);
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.chat .reply button.send:hover {
+  background: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+::-webkit-scrollbar-thumb { background: var(--taupe); border-radius: 10px; }
